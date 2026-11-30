@@ -15,3 +15,4 @@ tests
 artifacts/*
 !artifacts/customer_value.joblib
 !artifacts/recommendations.joblib
+!artifacts/batch_input.parquet

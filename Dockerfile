@@ -10,10 +10,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements-production.txt .
+COPY requirements-production.txt requirements.txt ./
 
 RUN python -m pip install --no-cache-dir \
-    -r requirements-production.txt
+    -c requirements.txt -r requirements-production.txt
 
 COPY pyproject.toml .
 COPY src/ src/
@@ -23,6 +23,7 @@ RUN python -m pip install --no-cache-dir --no-deps .
 
 COPY artifacts/customer_value.joblib artifacts/
 COPY artifacts/recommendations.joblib artifacts/
+COPY artifacts/batch_input.parquet artifacts/
 
 EXPOSE 8000
 
