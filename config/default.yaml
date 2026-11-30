@@ -1,0 +1,27 @@
+data:
+  directory: data
+  raw_file: online_retail_II.csv
+  kaggle_handle: mashlyn/online-retail-ii-uci
+  window_start: "2009-12-01"
+  window_end: "2011-12-10"
+
+training:
+  seed: 3217
+  n_jobs: 1
+  first_cutoff: "2010-03-01"
+  last_cutoff: "2011-09-01"
+  validation_cutoff: "2011-06-01"
+  test_cutoff: "2011-09-01"
+  horizon_months: 3
+  active_months: 12
+
+business:
+  calls_per_quarter: 200
+  call_cost_gbp: 40.0
+  gross_margin: 0.35
+  win_back_rate: 0.20
+  silent_days: 60
+
+recommendation:
+  top_n: 10
+  knn_neighbours: 50
