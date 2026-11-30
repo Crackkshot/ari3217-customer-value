@@ -9,3 +9,7 @@ artifacts/
 *.joblib
 *.pkl
 *:Zone.Identifier
+
+*.egg-info/
+build/
+dist/
