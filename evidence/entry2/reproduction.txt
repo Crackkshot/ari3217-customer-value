@@ -1,0 +1,9 @@
+forward f06dfd5995c34f34ba437a81bef46171 True 0.0
+random 5043320013154b0bb70e2d2cbdd2b0cc True 0.0
+full acac6d076b284be7941b1529f022106d True 0.0
+year 62446f7a48864cd28315fd51b819d31d True 0.0
+half 45e7e101d09a4469ae3c2c6b60c5aef0 True 0.0
+quarter 748378980b994b5485905a81e286ff56 True 0.0
+Bootstrap max difference 0.0
+Quarterly max difference 0.0
+Standalone results identical except time and revision

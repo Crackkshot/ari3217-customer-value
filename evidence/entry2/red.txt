@@ -1,0 +1,7 @@
+python -m ruff check src tests scripts
+All checks passed!
+python -m pytest -q
+48 passed in 3.20s
+python -c 'from customer_value.study import dataset; print(dataset()[-1])'
+ValueError: Holdout fingerprint mismatch: expected 2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244, received be999672e7009d1633e83cb3927601f72b860aab70e4caff0b49031ec04b8d21
+make: *** [Makefile:15: validate] Error 1

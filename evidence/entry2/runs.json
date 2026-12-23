@@ -1,0 +1,436 @@
+{
+  "forward": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 20500,
+      "evaluation": 4324,
+      "train_dates": [
+        "2010-03-01",
+        "2011-06-01"
+      ],
+      "test_dates": [
+        "2011-09-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 4008,
+      "later_training": false,
+      "shared_quarters": 0,
+      "factor": 1.0,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.7777340971208209,
+      "purchase_ratio": 0.8101625647304959,
+      "mae": 411.62007024670163,
+      "ratio": 0.7158713226257901,
+      "grow": 0.46099534598709957,
+      "save": 0.26482163812033455,
+      "seconds": 1.6924391039997317,
+      "tn": 1921.0,
+      "fp": 254.0,
+      "fn": 1077.0,
+      "tp": 1072.0,
+      "accuracy": 0.6921831637372803,
+      "precision": 0.808446455505279,
+      "recall": 0.4988366682177757,
+      "f1": 0.6169784172661871,
+      "always_no_accuracy": 0.5030064754856614,
+      "always_no_auc": 0.5,
+      "calibrated_mae": 423.85541987983396,
+      "calibrated_ratio": 0.98174871704238
+    },
+    "run": "f06dfd5995c34f34ba437a81bef46171",
+    "experiment": "1",
+    "gate": 0
+  },
+  "random": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 20500,
+      "evaluation": 4324,
+      "train_dates": [
+        "2010-03-01",
+        "2011-09-01"
+      ],
+      "test_dates": [
+        "2010-03-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 2914,
+      "later_training": true,
+      "shared_quarters": 7,
+      "factor": 1.0,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.7926357089164644,
+      "purchase_ratio": 1.003252620358561,
+      "mae": 352.26975005682976,
+      "ratio": 0.9972058497648145,
+      "grow": 0.4951192037113155,
+      "save": 0.23897298916029316,
+      "seconds": 1.6931185799999184,
+      "tn": 1943.0,
+      "fp": 468.0,
+      "fn": 709.0,
+      "tp": 1204.0,
+      "accuracy": 0.7277983348751156,
+      "precision": 0.7200956937799043,
+      "recall": 0.6293779404077365,
+      "f1": 0.6716875871687588,
+      "always_no_accuracy": 0.5575855689176688,
+      "always_no_auc": 0.5
+    },
+    "run": "5043320013154b0bb70e2d2cbdd2b0cc",
+    "experiment": "1",
+    "gate": null
+  },
+  "full": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 20500,
+      "evaluation": 4324,
+      "train_dates": [
+        "2010-03-01",
+        "2011-06-01"
+      ],
+      "test_dates": [
+        "2011-09-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 4008,
+      "later_training": false,
+      "shared_quarters": 0,
+      "factor": 1.3714038906340893,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.7777340971208209,
+      "purchase_ratio": 0.8101625647304959,
+      "mae": 423.85541987983396,
+      "ratio": 0.98174871704238,
+      "grow": 0.46099534598709957,
+      "save": 0.26482163812033455,
+      "seconds": 1.698297378999996,
+      "tn": 1921.0,
+      "fp": 254.0,
+      "fn": 1077.0,
+      "tp": 1072.0,
+      "accuracy": 0.6921831637372803,
+      "precision": 0.808446455505279,
+      "recall": 0.4988366682177757,
+      "f1": 0.6169784172661871,
+      "always_no_accuracy": 0.5030064754856614,
+      "always_no_auc": 0.5
+    },
+    "run": "acac6d076b284be7941b1529f022106d",
+    "experiment": "1",
+    "gate": 0
+  },
+  "year": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 16122,
+      "evaluation": 4324,
+      "train_dates": [
+        "2010-09-01",
+        "2011-06-01"
+      ],
+      "test_dates": [
+        "2011-09-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 4008,
+      "later_training": false,
+      "shared_quarters": 0,
+      "factor": 1.3714038906340893,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.777036311997561,
+      "purchase_ratio": 0.7824001270294371,
+      "mae": 416.55715084921627,
+      "ratio": 0.9322001460589481,
+      "grow": 0.46239235003004925,
+      "save": 0.2654508404066254,
+      "seconds": 1.3457800840001255,
+      "tn": 1964.0,
+      "fp": 211.0,
+      "fn": 1123.0,
+      "tp": 1026.0,
+      "accuracy": 0.6914893617021277,
+      "precision": 0.8294260307194826,
+      "recall": 0.47743136342484876,
+      "f1": 0.6060248080330773,
+      "always_no_accuracy": 0.5030064754856614,
+      "always_no_auc": 0.5
+    },
+    "run": "62446f7a48864cd28315fd51b819d31d",
+    "experiment": "1",
+    "gate": 0
+  },
+  "half": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 8584,
+      "evaluation": 4324,
+      "train_dates": [
+        "2011-03-01",
+        "2011-06-01"
+      ],
+      "test_dates": [
+        "2011-09-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 3996,
+      "later_training": false,
+      "shared_quarters": 0,
+      "factor": 1.3714038906340893,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.7675016981969695,
+      "purchase_ratio": 0.7329304053181873,
+      "mae": 419.88471467232813,
+      "ratio": 0.8149862402888953,
+      "grow": 0.4608110122778887,
+      "save": 0.2734418613936493,
+      "seconds": 0.924625689000095,
+      "tn": 1991.0,
+      "fp": 184.0,
+      "fn": 1183.0,
+      "tp": 966.0,
+      "accuracy": 0.6838575393154487,
+      "precision": 0.84,
+      "recall": 0.4495114006514658,
+      "f1": 0.585632009699909,
+      "always_no_accuracy": 0.5030064754856614,
+      "always_no_auc": 0.5
+    },
+    "run": "45e7e101d09a4469ae3c2c6b60c5aef0",
+    "experiment": "1",
+    "gate": 0
+  },
+  "quarter": {
+    "params": {
+      "data": "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9",
+      "holdout": "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244",
+      "commit": "d69057f94d5645230758fc8cc9a42db7a5bb2400",
+      "clean": true,
+      "training": 4324,
+      "evaluation": 4324,
+      "train_dates": [
+        "2011-06-01",
+        "2011-06-01"
+      ],
+      "test_dates": [
+        "2011-09-01",
+        "2011-09-01"
+      ],
+      "customers_shared": 3974,
+      "later_training": false,
+      "shared_quarters": 0,
+      "factor": 1.3714038906340893,
+      "classifier": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217
+      },
+      "regressor": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "n_estimators": 300,
+        "reg_lambda": 1.0,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1,
+        "subsample": 0.8,
+        "verbose": -1,
+        "n_jobs": 1,
+        "random_state": 3217,
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.3
+      }
+    },
+    "metrics": {
+      "auc": 0.7640412274086317,
+      "purchase_ratio": 0.7359390975235883,
+      "mae": 424.07041488120535,
+      "ratio": 0.8613239246437953,
+      "grow": 0.4565299539815104,
+      "save": 0.26890693781361197,
+      "seconds": 0.6846835910000664,
+      "tn": 1948.0,
+      "fp": 227.0,
+      "fn": 1141.0,
+      "tp": 1008.0,
+      "accuracy": 0.6836262719703978,
+      "precision": 0.8161943319838056,
+      "recall": 0.46905537459283386,
+      "f1": 0.5957446808510638,
+      "always_no_accuracy": 0.5030064754856614,
+      "always_no_auc": 0.5
+    },
+    "run": "748378980b994b5485905a81e286ff56",
+    "experiment": "1",
+    "gate": 0
+  }
+}
