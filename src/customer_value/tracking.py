@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 import tempfile
@@ -9,7 +10,7 @@ from customer_value.study import OUT, dataset, experiment
 from customer_value.intervals import metrics
 from customer_value.gate import gate
 
-URI = "http://127.0.0.1:5000"
+URI = os.environ.get("MLFLOW_TRACKING_URI", "http://127.0.0.1:5051")
 CALIBRATION = 1.3714038906340893
 
 

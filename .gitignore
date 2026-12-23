@@ -22,3 +22,17 @@ mlruns/
 *.parquet
 .env.*
 !.env.example
+.venv*/
+*.ipynb
+*.pdf
+*.docx
+*.pptx
+*.pem
+*.key
+*.log
+*.sqlite*
+*.csv
+!docs/commit-map.csv
+!evidence/entry2/drift.csv
+mlartifacts/
+.aws/

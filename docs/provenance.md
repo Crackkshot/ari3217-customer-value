@@ -1,0 +1,5 @@
+# Public export
+
+Private source revision a3d4157. docs/commit-map.csv lists every original master revision in order. Filtered commits preserve their dates and subject lines, with a privacy alias replacing author and committer identities. Omitted entries contained no additional approved files. Commit IDs changed because trees, parents and metadata changed. No original Git object database, remote, notebooks, raw data, private records, instructor materials or historical reports were imported wholesale. The separate private demonstration branch is excluded.
+
+Four modules with notebook overlap were withheld from all filtered commits. The subsequent public implementation reproduces the specified transformations, model settings and recommendation algorithm using the project contracts. Historical intermediate revisions document development and may lack required modules. Use the complete release for reproduction. Original protocols and benchmark attribution remain in the manifest. No rights to supplied teaching materials or dataset are asserted. Codex assisted with implementation, filtering, verification and reporting.
