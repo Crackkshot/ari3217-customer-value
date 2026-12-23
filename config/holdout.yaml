@@ -1,0 +1,21 @@
+holdout:
+  cutoff: "2011-09-01"
+  horizon_months: 3
+  rows: 4324
+  unique_customers: 4324
+  feature_count: 18
+  positive_labels: 2149
+  negative_labels: 2175
+  sha256: "2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244"
+
+baseline:
+  model_version: "7b97e52"
+  training_records: 20500
+  auc: 0.7777340971208209
+  revenue_mae: 423.85541987983396
+
+provenance:
+  source_commit: "f137edb"
+  seed: 3217
+  previously_evaluated: true
+  purpose: "Frozen temporal regression benchmark"
