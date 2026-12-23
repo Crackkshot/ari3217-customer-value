@@ -1,5 +1,4 @@
 import argparse
-import hashlib
 import json
 import logging
 import random
@@ -15,6 +14,7 @@ import pandas as pd
 
 from sklearn.metrics import roc_auc_score, mean_absolute_error
 
+from customer_value.holdout import load_manifest, validate_holdout
 from customer_value.config import load_config
 from customer_value.data import load_clean_lines
 from customer_value.features import customer_lines, make_panel, FEATURES
@@ -39,7 +39,7 @@ def get_version():
         return "unknown"
 
 
-def train(config_path, output_dir):
+def train(config_path, output_dir, manifest_path="config/holdout.yaml"):
     start = time.perf_counter()
 
     config = load_config(config_path)
@@ -73,6 +73,14 @@ def train(config_path, output_dir):
         config["training"]["test_cutoff"]
     )
 
+    manifest = load_manifest(manifest_path)
+    for key, field in [("test_cutoff", "cutoff"), ("horizon_months", "horizon_months")]:
+        if config["training"][key] != manifest["holdout"][field]:
+            raise ValueError(f"Frozen holdout mismatch for {key}")
+    train_te, test_te = split(test_cutoff, panel, config)
+    fingerprint = validate_holdout(test_te, manifest)
+    logger.info("Validated before fitting %s", fingerprint)
+
     # Validation model
     train_va, test_va = split(
         validation_cutoff, panel, config
@@ -91,9 +99,6 @@ def train(config_path, output_dir):
     )
 
     # Final model
-    train_te, test_te = split(
-        test_cutoff, panel, config
-    )
 
     t = time.perf_counter()
 
@@ -114,10 +119,6 @@ def train(config_path, output_dir):
         scored.rev_lgb_relevelled
     )
 
-    fingerprint = hashlib.sha256(
-        test_te.sort_values("customer")
-        .to_csv(index=False).encode()
-    ).hexdigest()
 
     # Save customer-value models
     joblib.dump({
@@ -247,6 +248,7 @@ def main():
         default="artifacts"
     )
 
+    parser.add_argument("--manifest", default="config/holdout.yaml")
     args = parser.parse_args()
 
     logging.basicConfig(
@@ -254,7 +256,7 @@ def main():
         format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
 
-    train(args.config, args.output)
+    train(args.config, args.output, args.manifest)
 
 
 if __name__ == "__main__":
