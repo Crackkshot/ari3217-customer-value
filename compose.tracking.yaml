@@ -1,0 +1,28 @@
+services:
+  tracking-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: mlflow
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - tracking_db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U tracker -d mlflow"]
+      interval: 5s
+      retries: 20
+  mlflow:
+    build: monitoring/mlflow
+    depends_on:
+      tracking-db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    command: ["mlflow","server","--host","0.0.0.0","--workers","2","--backend-store-uri","postgresql+psycopg2://tracker@tracking-db/mlflow","--artifacts-destination","/store"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - tracking_artifacts:/store
+volumes:
+  tracking_db:
+  tracking_artifacts:
