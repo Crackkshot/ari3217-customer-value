@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "customer-value"
-version = "0.1.0"
+version = "0.2.0"
 description = "Customer value prediction and product recommendation"
 requires-python = ">=3.11"
 
@@ -16,7 +16,7 @@ dependencies = [
     "lightgbm",
     "pyarrow",
     "pyyaml",
-    "joblib"
+    "joblib", "fastapi", "uvicorn", "psycopg[binary]", "prometheus-client"
 ]
 
 [tool.setuptools.packages.find]
@@ -24,3 +24,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

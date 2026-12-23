@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import joblib
-import pandas as pd
 
 from customer_value.models import score_models
 from customer_value.features import FEATURES

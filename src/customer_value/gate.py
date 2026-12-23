@@ -14,14 +14,14 @@ def gate(path):
     except FileNotFoundError:
         print("Evaluation missing")
         return 3
-    except (OSError,ValueError):
+    except (OSError, ValueError):
         return 2
     try:
-        digest = validate_holdout(d.drop(columns=["p_lgb","rev_lgb","forecast"]))
-        if not d.p_lgb.between(0,1).all() or not np.isfinite(d.p_lgb).all():
+        digest = validate_holdout(d.drop(columns=["p_lgb", "rev_lgb", "forecast"]))
+        if not d.p_lgb.between(0, 1).all() or not np.isfinite(d.p_lgb).all():
             raise ValueError("Invalid probabilities")
-        auc = roc_auc_score(d.y_buy,d.p_lgb)
-    except (ValueError,KeyError,TypeError):
+        auc = roc_auc_score(d.y_buy, d.p_lgb)
+    except (ValueError, KeyError, TypeError):
         print("Invalid benchmark or scores")
         return 2
     print(f"{digest} AUC {auc:.6f} required {FLOOR}")

@@ -16,7 +16,9 @@ services:
 
   api:
     build: .
-    image: customer-value:0.2.0
+    image: customer-value:${APP_VERSION:-local}
+    volumes:
+      - ./artifacts/recommendations.joblib:/app/artifacts/recommendations.joblib:ro
     environment:
       DATABASE_URL: postgresql://customer_value:${POSTGRES_PASSWORD}@postgres:5432/customer_value
       ARTIFACT_DIR: /app/artifacts

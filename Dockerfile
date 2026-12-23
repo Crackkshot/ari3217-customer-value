@@ -21,9 +21,6 @@ COPY config/ config/
 
 RUN python -m pip install --no-cache-dir --no-deps .
 
-COPY artifacts/customer_value.joblib artifacts/
-COPY artifacts/recommendations.joblib artifacts/
-COPY artifacts/batch_input.parquet artifacts/
 
 EXPOSE 8000
 
