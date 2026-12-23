@@ -13,3 +13,4 @@ artifacts/
 *.egg-info/
 build/
 dist/
+assignment_materials/
