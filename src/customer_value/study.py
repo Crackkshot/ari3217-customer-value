@@ -15,7 +15,7 @@ from customer_value.config import load_config
 from customer_value.data import get_raw, load_clean_lines
 from customer_value.features import customer_lines, make_panel, FEATURES
 from customer_value.panel_checks import check
-from customer_value.holdout import validate_holdout
+from customer_value.holdout import validate_holdout, load_manifest, validate_protocol
 from customer_value.models import fit_models, split, score_models, evaluate, model_parameters
 
 OUT = Path("artifacts/study")
@@ -27,6 +27,7 @@ def git(*args):
 
 def dataset():
     config = load_config()
+    validate_protocol(config, load_manifest())
     digest = hashlib.file_digest(get_raw(config).open("rb"), "sha256").hexdigest()
     if digest != "32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9":
         raise ValueError("Unexpected Kaggle CSV")

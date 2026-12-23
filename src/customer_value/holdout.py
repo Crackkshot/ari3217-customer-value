@@ -77,3 +77,13 @@ def validate_holdout(holdout, manifest=None):
         )
 
     return actual_hash
+
+
+def validate_protocol(config, manifest):
+    training = config["training"]
+    for key, field in [("test_cutoff", "cutoff"), ("horizon_months", "horizon_months")]:
+        if training[key] != manifest["holdout"][field]:
+            raise ValueError(f"Frozen holdout mismatch for {key}")
+    mature = pd.Timestamp(training["validation_cutoff"]) + pd.DateOffset(months=training["horizon_months"])
+    if mature > pd.Timestamp(training["test_cutoff"]):
+        raise ValueError("Validation outcomes unavailable at test cutoff")

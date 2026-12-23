@@ -142,3 +142,29 @@ def test_permutations_and_mutations(frozen_holdout):
         with pytest.raises(ValueError,match="fingerprint"):
             validate_holdout(sample,manifest)
     property_check()
+
+
+@pytest.mark.parametrize("key,value", [
+    ("test_cutoff","2011-06-01"),("horizon_months",2),("validation_cutoff","2011-08-01")
+])
+def test_protocol_mismatch(key,value):
+    from customer_value.config import load_config
+    from customer_value.holdout import load_manifest,validate_protocol
+    config=load_config()
+    config["training"][key]=value
+    with pytest.raises(ValueError):
+        validate_protocol(config,load_manifest())
+
+
+def test_rejection_precedes_fit(monkeypatch,tmp_path,frozen_holdout):
+    from customer_value import train
+    frame,manifest=frozen_holdout
+    manifest["holdout"]["horizon_months"]=3
+    manifest["holdout"]["sha256"]="0"*64
+    monkeypatch.setattr(train,"load_manifest",lambda path:manifest)
+    monkeypatch.setattr(train,"load_clean_lines",lambda config:frame)
+    monkeypatch.setattr(train,"customer_lines",lambda d:d)
+    monkeypatch.setattr(train,"make_panel",lambda d,config:d)
+    monkeypatch.setattr(train,"fit_models",lambda *a,**kw:pytest.fail("Unexpected model fit"))
+    with pytest.raises(ValueError,match="fingerprint mismatch"):
+        train.train("config/default.yaml",tmp_path)
