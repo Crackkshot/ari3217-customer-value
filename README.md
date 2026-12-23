@@ -4,6 +4,8 @@ Which 200 accounts deserve a call before Christmas? This project evaluates buyer
 
 [Entry 2 handover](docs/entry2_handover.md) · [Model card](docs/model_card.md) · [Gate](docs/decisions/001-gate.md) · [Monitoring](docs/monitoring.md) · [History](docs/provenance.md)
 
+[Passing release](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51391151490) · [Intentional validation failure](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51391151467) · [Code-only image](docs/entry2_handover.md#container-release)
+
 ## Local reproduction
 
 Use Linux, Python 3.14.4, Git, Make, curl, libgomp and a running Docker engine. In a clean checkout run the following in Bash.

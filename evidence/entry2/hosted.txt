@@ -1,0 +1,16 @@
+GitHub Actions 51391151490
+checks	Run python scripts/acquire.py	2026-12-23T17:13:00.2693545Z Verified Kaggle CSV 32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9
+checks	Run make ci	2026-12-23T17:13:03.6439543Z 48 passed in 2.66s
+checks	Run make ci	2026-12-23T17:13:13.4362807Z {'data': '32569a66f3842a82b0d8c4d63b263c5d98a76bde5d1f65c6c01bf457e541d3a9', 'holdout': '2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244', 'commit': '493172017b2f8e6b5ac96e6e75d1eef5a1643a7a', 'clean': True}
+checks	Run make ci	2026-12-23T17:13:22.9014115Z 2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244 AUC 0.777734 required 0.76
+checks	Run make ci	2026-12-23T17:13:56.7874494Z Clean application tree
+publish	Build from checked commit and publish	2026-12-23T17:14:40.8596432Z Clean application tree
+publish	Build from checked commit and publish	2026-12-23T17:15:04.2190693Z sha-493172017b2f8e6b5ac96e6e75d1eef5a1643a7a: digest: sha256:c9dda300e4a43f55fac37578f83983c46dc893f26838ffd075f4bce7f7b3c6cb size: 2830
+publish	Build from checked commit and publish	2026-12-23T17:15:05.0000195Z Digest: sha256:c9dda300e4a43f55fac37578f83983c46dc893f26838ffd075f4bce7f7b3c6cb
+publish	Build from checked commit and publish	2026-12-23T17:15:06.4669208Z Clean application tree
+publish	Build from checked commit and publish	2026-12-23T17:15:08.3940547Z 0.2.1: digest: sha256:c9dda300e4a43f55fac37578f83983c46dc893f26838ffd075f4bce7f7b3c6cb size: 2830
+GitHub Actions 51391151467
+checks	Run make ci	2026-12-23T17:13:05.6940374Z 48 passed in 2.49s
+checks	Run make ci	2026-12-23T17:13:13.1655965Z ValueError: Holdout fingerprint mismatch: expected 2dc34804a071ba916e7fdea7897da05b296a2f4f3f445d8afad00174fcb03244, received be999672e7009d1633e83cb3927601f72b860aab70e4caff0b49031ec04b8d21
+checks	Run make ci	2026-12-23T17:13:13.4462086Z make: *** [Makefile:15: validate] Error 1
+checks	Run make ci	2026-12-23T17:13:13.4478262Z ##[error]Process completed with exit code 2.

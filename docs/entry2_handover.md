@@ -4,7 +4,32 @@ Codex assisted with engineering, history filtering, experiments and this report.
 
 ## Hosted evidence
 
-Publication pending owner approval. Target repository is Crackkshot/ari3217-customer-value. Hosted checks, image digest and branch protection remain unverified.
+[Public GitHub repository](https://github.com/Crackkshot/ari3217-customer-value) · [Hosted log excerpts](../evidence/entry2/hosted.txt)
+
+| GitHub Actions run | Branch and revision | Observed result |
+|---|---|---|
+| [Passing checks and publication](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51391151490) | master · 493172017b2f8e6b5ac96e6e75d1eef5a1643a7a | Verified original CSV, 48 tests, frozen hash, AUC .777734, build, image smoke and GHCR push |
+| [Deliberate validation failure](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51391151467) | demo/reject-invalid-key · dba3814a80f4e854a53ec8cf5fc1f2b0fc128bfa | 48 tests passed. Real benchmark regeneration with the wrong key failed validation with exit 2. Publication skipped. Branch unmerged. |
+
+The initial [master](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51390975208) and [demo](https://github.com/Crackkshot/ari3217-customer-value/actions/runs/51390972254) attempts failed before validation because the Ubuntu 26.04 runner could not install Python 3.14.4. Pinning Ubuntu 24.04 on both branches kept the interpreter unchanged. Synthetic test fixtures never enter the performance gate.
+
+### Container release
+
+[GHCR package](https://github.com/users/Crackkshot/packages/container/package/ari3217-customer-value) · `ghcr.io/crackkshot/ari3217-customer-value:0.2.1`
+
+Commit tag `sha-493172017b2f8e6b5ac96e6e75d1eef5a1643a7a` and version tag resolved to the same digest in the passing run. Reproduce the exact release with
+
+```bash
+docker pull ghcr.io/crackkshot/ari3217-customer-value@sha256:c9dda300e4a43f55fac37578f83983c46dc893f26838ffd075f4bce7f7b3c6cb
+```
+
+An independent pull with empty Docker configuration succeeded. OCI source and revision matched the repository and passing commit. A network-disabled inspection imported API 0.2.1, checked 54 application files and found no artifacts directory or private file extension matches. Model inputs are mounted separately at runtime. The documentation-only evidence update runs checks with publication disabled to preserve the release tag.
+
+### Branch policy and evidence
+
+The required job on master is `checks` from GitHub Actions, with up-to-date branches required. The policy covers administrators and disallows force pushes and branch deletion. No additional reviewer requirement for this individual project. Keep the red demonstration branch separate. Use a new branch and pull request for subsequent work.
+
+The original repository remains local at a3d4157. All reachable historical blobs on the approved branches were checked against the 4,324 benchmark pseudonyms without a match. Both plot files show aggregate data only. The demo key is public, so treat all locally generated rows as potentially reidentifiable.
 
 ## Public source and privacy
 
@@ -38,8 +63,8 @@ The predeclared six-quarter champion and four-quarter challenger cleared the unc
 ## Screenshot sequence
 
 1. Show this split table and the [bootstrap plot](../evidence/entry2/intervals.png) alongside the .760 ADR.
-2. In GitHub Actions open Customer value, filter master and expand checks → make ci to show validated hash, AUC and image test. Open demo/reject-invalid-key separately, expand the red step and include the skipped publish job and URL.
-3. Show the version and sha tags, package digest and source revision in GitHub Packages. Keep credentials and personal information outside the frame.
+2. Open run 51391151490 and expand checks → Run make ci to show validated hash, AUC and image test. Open run 51391151467 separately, expand the red step and include the skipped publish job and URL.
+3. Open the green run’s publish job → Build from checked commit and publish. Capture both matching digest lines and the final Clean application tree output. Show the version and sha tags in GitHub Packages. Keep credentials and personal information outside the frame.
 4. In local MLflow select Entry2 → full and year. Show commit, seed, metrics and gate. Open Models → ARI3217-CustomerValue → version 1 for the description, then show registry.txt with matching first and last champion digests.
 5. Present [quarterly KS and AUC](../evidence/entry2/drift.png) with December ratio, delayed labels, review owner and retraining criteria. Do not infer concept drift from KS alone.
 6. Complete [peer exchange](peer_review.md) and document one genuine resulting card change before presenting. No peer feedback has been supplied.
