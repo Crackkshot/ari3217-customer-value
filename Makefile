@@ -22,5 +22,5 @@ build:
 	$(MAKE) smoke
 .PHONY: smoke
 smoke:
-	docker run --rm $(IMAGE) python -c 'from pathlib import Path; import customer_value.inference; assert not Path("artifacts").exists(); assert not any(list(Path(".").rglob(p)) for p in ["*.joblib","*.parquet","*.csv",".env","*.ipynb"]);print("Clean application tree")'
+	docker run --rm $(IMAGE) python -c 'from pathlib import Path; import customer_value.api; assert not Path("artifacts").exists(); assert not any(list(Path(".").rglob(p)) for p in ["*.joblib","*.parquet","*.csv",".env","*.ipynb"]);print("Clean application tree")'
 ci: lint test validate gate build

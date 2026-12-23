@@ -1,3 +1,4 @@
+from importlib.metadata import version
 import os
 import time
 import logging
@@ -56,7 +57,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="Customer Value Recommendation Service",
-    version="0.2.0",
+    version=version("customer-value"),
     lifespan=lifespan
 )
 
