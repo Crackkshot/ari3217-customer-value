@@ -6,7 +6,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     env:
-      CUSTOMER_PSEUDONYM_KEY: ari3217-task13-demo-key
+      CUSTOMER_PSEUDONYM_KEY: invalid-test-only
     steps:
       - uses: actions/checkout@v6
         with:
