@@ -14,6 +14,7 @@ import pandas as pd
 
 from sklearn.metrics import roc_auc_score, mean_absolute_error
 
+from customer_value.panel_checks import check
 from customer_value.holdout import load_manifest, validate_holdout
 from customer_value.config import load_config
 from customer_value.data import load_clean_lines
@@ -79,6 +80,7 @@ def train(config_path, output_dir, manifest_path="config/holdout.yaml"):
             raise ValueError(f"Frozen holdout mismatch for {key}")
     train_te, test_te = split(test_cutoff, panel, config)
     fingerprint = validate_holdout(test_te, manifest)
+    check(panel,train_te,test_te,config)
     logger.info("Validated before fitting %s", fingerprint)
 
     # Validation model

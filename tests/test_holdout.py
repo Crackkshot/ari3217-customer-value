@@ -128,3 +128,17 @@ def test_changed_revenue_target_rejected(frozen_holdout):
 
     with pytest.raises(ValueError, match="fingerprint mismatch"):
         validate_holdout(df, manifest)
+
+
+def test_permutations_and_mutations(frozen_holdout):
+    from hypothesis import given, strategies as st
+    d, manifest = frozen_holdout
+
+    @given(st.permutations([0,1,2]),st.integers(1,100000))
+    def property_check(order,delta):
+        sample = d.iloc[list(order)].copy()
+        validate_holdout(sample,manifest)
+        sample.loc[order[0],"rev_365"] += delta
+        with pytest.raises(ValueError,match="fingerprint"):
+            validate_holdout(sample,manifest)
+    property_check()

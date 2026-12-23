@@ -14,3 +14,11 @@ artifacts/
 build/
 dist/
 assignment_materials/
+
+.hypothesis/
+.ruff_cache/
+mlruns/
+*.db
+*.parquet
+.env.*
+!.env.example

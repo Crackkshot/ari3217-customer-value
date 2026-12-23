@@ -13,6 +13,7 @@ from sklearn.model_selection import train_test_split
 from customer_value.config import load_config
 from customer_value.data import get_raw, load_clean_lines
 from customer_value.features import customer_lines, make_panel, FEATURES
+from customer_value.panel_checks import check
 from customer_value.holdout import validate_holdout
 from customer_value.models import fit_models, split, score_models, evaluate, model_parameters
 
@@ -30,6 +31,7 @@ def dataset():
         raise ValueError("Unexpected Kaggle CSV")
     panel = make_panel(customer_lines(load_clean_lines(config)), config)
     train, test = split(config["training"]["test_cutoff"], panel)
+    check(panel,train,test,config)
     return panel, train, test, dict(data=digest, holdout=validate_holdout(test),
                                     commit=git("rev-parse","HEAD"), clean=not git("status","--porcelain"))
 

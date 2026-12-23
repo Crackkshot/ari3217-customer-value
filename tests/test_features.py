@@ -72,3 +72,19 @@ def test_future_targets(transactions):
     assert result.loc["c001", "y_buy"] == 1
     assert result.loc["c001", "y_rev"] == 300.0
     assert result.loc["c001", "rev_all"] == 150.0
+
+
+def test_future_invariance(transactions):
+    from hypothesis import given, settings, strategies as st
+    cutoff = pd.Timestamp("2011-09-01")
+    src = customer_lines(transactions)
+    expected = customer_table(cutoff,src)[FEATURES]
+
+    @settings(max_examples=20,deadline=None)
+    @given(st.integers(0,120),st.integers(1,100000))
+    def property_check(days,amount):
+        changed = src.copy()
+        changed.loc[2,"ts"] = cutoff + pd.Timedelta(days=days)
+        changed.loc[2,"value"] = amount
+        pd.testing.assert_frame_equal(customer_table(cutoff,changed)[FEATURES],expected)
+    property_check()
